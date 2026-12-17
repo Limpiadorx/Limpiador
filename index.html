@@ -121,6 +121,8 @@ async function cleanPdf(bytes){
   for(const [ref] of ctx.enumerateIndirectObjects()) if(!live.has(ref)) ctx.delete(ref);
 
   const out=await doc.save({addDefaultPage:false,updateFieldAppearances:false});
+  // Sustituye la marca binaria propia de pdf-lib por una de uso común (misma longitud)
+  if(out[9]===0x25 && out[10]===0x81) out.set([0xE2,0xE3,0xCF,0xD3],10);
   return {out,found,xmp,private_,notes,photos,signed,pages};
 }
 function exifInfo(b){
